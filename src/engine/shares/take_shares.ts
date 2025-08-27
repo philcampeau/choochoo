@@ -31,12 +31,13 @@ export class TakeSharesAction implements ActionProcessor<TakeSharesData> {
 
   process({ numShares }: TakeSharesData): boolean {
     if (this.helper.getSharesTheyCanTake() === 0) {
-      this.log.currentPlayer(`cannot take out anymore shares`);
+      this.log.currentPlayer(`cannot issue any more shares`);
     } else if (numShares === 0) {
-      this.log.currentPlayer("does not take out any shares");
+      this.log.currentPlayer("does not issue any shares");
     } else {
+      const shareText = numShares === 1 ? "share" : "shares";
       this.log.currentPlayer(
-        `takes out ${numShares} shares and receives $${5 * numShares}`,
+        `issues ${numShares} ${shareText} and receives $${5 * numShares}`,
       );
     }
 
